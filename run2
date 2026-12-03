@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+export RLWRAP_EDITOR="emacs -q -Q -nw +%L:%C %F"
+
+# Launch SBCL, load the system, and run the editor
+rlwrap --always-readline --no-children -m'\n' --multi-line='\n' sbcl \
+  --load ~/quicklisp/setup.lisp \
+  --eval '(setf *read-default-float-format* '\''single-float)' \
+  --eval '(eval-when (:compile-toplevel :load-toplevel :execute)
+	     (declaim (optimize
+		       (debug 3)
+   	               (safety 3)
+		       (speed 0))))' \
+  --eval '(asdf:load-system :gl-editor)'
+#  --eval '(gl-editor.app.main:run :mode :linear)'
