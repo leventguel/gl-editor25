@@ -36,7 +36,7 @@
     (let* ((menu-h     (round (glyph-atlas-line-height *atlas*)))
            (line-h     (round (glyph-atlas-line-height *atlas*))) ;; header-h
            (search-h   (round (glyph-atlas-line-height *atlas*))) ;; input-h
-           (status-h (round (* 2 (glyph-atlas-line-height *atlas*))))
+           (status-h   (round (* 2 (glyph-atlas-line-height *atlas*))))
            (scroll-h *scrollbar-height*)
            (scroll-w *scrollbar-width*)
            (terminal-h *terminal-height*) ;; terminal-h

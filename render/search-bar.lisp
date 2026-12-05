@@ -31,7 +31,7 @@
          (active (search-ui-state-active ui)))
 
     (when active
-      (let* ((ascent (glyph-atlas-ascent atlas))
+      (let* ((ascent (round (glyph-atlas-ascent atlas)))
 	     (vp (editor-viewport editor))
              (pattern (search-ui-state-pattern ui))
              (replacement (search-ui-state-replacement ui))
@@ -137,7 +137,7 @@
 	       
 	      (input-baseline
 	       (+ input-center
-		  (glyph-atlas-ascent atlas)))
+		  (round (glyph-atlas-ascent atlas))))
 	      
 	      (node (make-display-node
                      :x (+ x *ui-padding-x*)
@@ -155,7 +155,7 @@
 
 	       (input-baseline
 		(+ input-center
-		   (glyph-atlas-ascent atlas)))
+		   (round(glyph-atlas-ascent atlas))))
 	       
 	       (node (make-display-node
                       :x (+ x search-w *ui-padding-x*)
