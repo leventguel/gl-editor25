@@ -658,9 +658,9 @@
 
     (when frag
       (let* ((sx    (fragment-edit-position frag x))
-             (left  (copy-seq (subseq line 0 (1- sx))))
+             (left  (subseq line 0 sx))
 	     (new-left (concatenate 'string left (string #\Newline)))
-             (right (copy-seq (subseq line (1- sx))))
+             (right (subseq line sx))
 	     (new-line (concatenate 'string new-left right)))
 	     
 
@@ -1067,7 +1067,7 @@
 
 	(when frag
 	  (let* ((line (buffer-line buf y))
-		(sx (min (fragment-edit-position frag x) (length line))))
+		 (sx (min (fragment-edit-position frag x) (length line))))
 	    (format t
 		    "~&INSERT logical-x=~A source-x=~A~%"
 		    x sx)
@@ -1080,7 +1080,7 @@
 
       (let* ((line (buffer-line buf ny))
              (len  (length line)))
-        (when (< nx len)
+        (when (<= nx len)
           (buffer-replace-line buf ny
                 (concatenate 'string
                              (subseq line 0 sx)
